@@ -24,11 +24,14 @@ Manage [NetBox](https://netboxlabs.com/docs/netbox/) with Terraform. This provid
 
 ## Example Usage
 
+Install it from the Terraform Registry.
+
 ```terraform
 terraform {
   required_providers {
     netbox = {
-      source = "netboxlabs/netbox"
+      source  = "netboxlabs/netbox"
+      version = ">= 0.1.0"
     }
   }
 }

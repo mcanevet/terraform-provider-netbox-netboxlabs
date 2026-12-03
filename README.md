@@ -2,9 +2,9 @@
 
 Manage [NetBox](https://netboxlabs.com/docs/netbox/) with Terraform. Every
 resource and data source is derived from NetBox's own data model, so the
-provider covers the whole API: for NetBox 4.6 and 4.7, 132 resources, 138 data sources
-that read one object, 138 that list them, and 132 list resources for Terraform
-Search.
+provider covers the whole API: for NetBox 4.6 and 4.7, 132 resources, 10
+attachment resources, 138 data sources that read one object, 138 that list
+them, and 132 list resources for Terraform Search.
 
 <!-- preview -->
 > **Public preview.** This provider is in public preview until it reaches
@@ -21,11 +21,14 @@ Search.
 > During the preview, try it on a copy of your configuration and state first.
 <!-- /preview -->
 
+Install it from the Terraform Registry:
+
 ```hcl
 terraform {
   required_providers {
     netbox = {
-      source = "netboxlabs/netbox"
+      source  = "netboxlabs/netbox"
+      version = ">= 0.1.0"
     }
   }
 }
@@ -65,7 +68,7 @@ data "netbox_devices" "dc1" {
 - **List data sources** such as `netbox_devices` take NetBox's REST API
   filters, checked at plan time, since NetBox ignores one it does not know.
 - **Terraform Search** finds existing objects with the same filters, through a
-  list resource for every resource type, so `terraform query` can generate
+  list resource for each of the 132 resources, so `terraform query` can generate
   their configuration and import blocks.
 - **Secrets** follow Terraform's write-only convention: a user's password is
   `password_wo`, never stored in state, and secrets NetBox returns, such as a
@@ -81,24 +84,6 @@ data "netbox_devices" "dc1" {
   Terraform 1.14 or later
 - NetBox 4.6.x or 4.7.x; 4.6.0 and 4.6.1 have bugs that affect a few
   resources, listed in [Known NetBox issues](docs/guides/known-netbox-issues.md)
-
-## Using a local build
-
-Until a release is published, build the provider and point Terraform at it
-with a development override:
-
-```bash
-make install    # installs terraform-provider-netbox into $(go env GOPATH)/bin
-cat > dev.tfrc <<EOF
-provider_installation {
-  dev_overrides {
-    "netboxlabs/netbox" = "$(go env GOPATH)/bin"
-  }
-  direct {}
-}
-EOF
-export TF_CLI_CONFIG_FILE=$PWD/dev.tfrc   # then terraform plan, without terraform init
-```
 
 ## How it works
 
@@ -127,6 +112,24 @@ and the secrets the data model does not mark.
 
 ## Development
 
+### Building from source
+
+Build the provider and point Terraform at that binary with a development
+override:
+
+```bash
+make install    # installs terraform-provider-netbox into $(go env GOPATH)/bin
+cat > dev.tfrc <<EOF
+provider_installation {
+  dev_overrides {
+    "netboxlabs/netbox" = "$(go env GOPATH)/bin"
+  }
+  direct {}
+}
+EOF
+export TF_CLI_CONFIG_FILE=$PWD/dev.tfrc   # then terraform plan, without terraform init
+```
+
 ```bash
 make netbox-up               # disposable NetBox 4.7.6 in Docker, or NETBOX_VERSION=4.6.10; credentials in testing/.env
 make testacc                 # every resource: apply, import, data sources, update, clear, destroy
@@ -150,9 +153,9 @@ model records it. It currently records that NetBox 4.7.6 still sets a user's
 [AGENTS.md](AGENTS.md) lists the conventions that are easy to break, for
 people and coding agents alike.
 
-Releases are built by GoReleaser when a `v*` tag is pushed
-(`.github/workflows/release.yml`), and drafted for a person to publish. A
-release is published to the Terraform Registry and to the OpenTofu registry.
+A `v*` tag runs GoReleaser (`.github/workflows/release.yml`) and opens a draft
+GitHub release. Publishing that draft is what the Terraform Registry reads.
+Listing the provider on the OpenTofu registry is a separate submission.
 
 ## License
 

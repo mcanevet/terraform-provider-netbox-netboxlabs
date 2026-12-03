@@ -23,7 +23,7 @@ as they are.
   NetBox 4.6.0 or 4.6.1, see [Known NetBox issues](known-netbox-issues).
 - Terraform 1.12 or later, which this provider needs anyway; it covers moving
   state between resource types and write-only secrets such as `password_wo`.
-- Go, to run `netbox-migrate`.
+- Go, to run `netbox-migrate` at v0.1.0 or later.
 - Commit the configuration, and keep a copy of each workspace's state:
   `terraform state pull > before-migration.tfstate`.
 
@@ -34,8 +34,8 @@ Migrate one root module at a time, with no other applies running against it.
 From the root module's directory, see what would change, then change it:
 
 ```shell
-go run github.com/netboxlabs/terraform-provider-netbox/cmd/netbox-migrate@latest -check .
-go run github.com/netboxlabs/terraform-provider-netbox/cmd/netbox-migrate@latest .
+go run github.com/netboxlabs/terraform-provider-netbox/cmd/netbox-migrate@v0.1.0 -check .
+go run github.com/netboxlabs/terraform-provider-netbox/cmd/netbox-migrate@v0.1.0 .
 ```
 
 The community provider's 6.0 changed many resources and attributes, so `netbox-migrate` reads which release the configuration is
@@ -46,7 +46,7 @@ one.
 `netbox-migrate` rewrites every `.tf` file under the directory, including
 local modules:
 
-- `required_providers` points at `netboxlabs/netbox`.
+- `required_providers` points at `netboxlabs/netbox` with `version = ">= 0.1.0"`.
 - Resource and data source blocks take this provider's type and attribute
   names, and every reference to them is rewritten to match, including `self`
   in a postcondition and a `local` that holds the object.
