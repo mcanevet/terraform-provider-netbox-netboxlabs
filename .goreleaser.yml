@@ -56,12 +56,14 @@ signs:
       - ${signature}
       - --detach-sign
       - ${artifact}
-# An SPDX SBOM per archive, published with the release.
-sboms:
-  - artifacts: archive
-    documents:
-      - '${artifact}.spdx.sbom.json'
-    args: ['$artifact', '--output', 'spdx-json=$document']
+# SBOMs are NOT generated here. goreleaser folds SBOM artifacts into the
+# checksum file, and the Terraform Registry rejects a SHA256SUMS that lists
+# files it does not ingest: v0.1.0 failed to publish with "missing files in
+# request body" naming all 14 .spdx.sbom.json entries. This config now matches
+# hashicorp/terraform-provider-scaffolding-framework, which is the reference
+# the Registry is known to accept. Re-add SBOMs only once they can be attached
+# to the release WITHOUT appearing in SHA256SUMS, and prove it on a pre-release
+# tag before a real one.
 release:
   extra_files:
     - glob: terraform-registry-manifest.json
