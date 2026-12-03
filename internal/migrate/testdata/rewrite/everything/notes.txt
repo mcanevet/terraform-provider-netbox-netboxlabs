@@ -1,0 +1,11 @@
+testdata/rewrite/everything/input.tf:3: required_providers.netbox: now netboxlabs/netbox, version ">= 0.1.0"; pin the version you test with
+testdata/rewrite/everything/input.tf:12: provider.netbox: strip_trailing_slashes_from_url is commented out: this provider handles a trailing slash in server_url itself
+testdata/rewrite/everything/input.tf:21: netbox_site.dc: custom_fields is now JSON, so a custom field of a type other than text needs its value in that type, such as a number
+testdata/rewrite/everything/input.tf:83: netbox_device_tag.t: commented out: add the tag to the netbox_device's tags instead
+testdata/rewrite/everything/input.tf:114: data.netbox_contact.ops: netbox_contact cannot look objects up by what this configuration gives, so it searches netbox_contacts with filters instead, and references read one(data.netbox_contacts.ops.results)
+testdata/rewrite/everything/input.tf:116: data.netbox_contact.ops: slug is commented out: NetBox contacts have no slug, and 5.x looked contacts up by name only
+testdata/rewrite/everything/input.tf:119: data.netbox_devices.edge: name_regex is now a name__regex filter, which NetBox applies with PostgreSQL's regular expressions
+testdata/rewrite/everything/input.tf:154: netbox_user.ci: password is now the write-only password_wo, which Terraform never stores; add password_wo_version and change it to send a new password
+testdata/rewrite/everything/input.tf:159: netbox_token.ci: key is commented out: NetBox 4.7 chooses a token's secret and ignores one sent, so the token keeps the secret it has; see Tokens in the migration guide
+testdata/rewrite/everything/input.tf:163: netbox_token.ci: a reference to key has no equivalent, and this provider's key is a different attribute: NetBox 4.7 chooses a token's secret and ignores one sent, so the token keeps the secret it has; see Tokens in the migration guide
+state rm netbox_device_tag.t

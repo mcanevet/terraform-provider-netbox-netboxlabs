@@ -1,0 +1,1738 @@
+{
+ "aggregate": {
+  "model": "NetBoxAggregate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "asn": {
+  "model": "NetBoxASN",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6,
+   "left_out": {
+    "sites": "the factory: NetBoxASN.sites: no way to synthesise a value for an API-only field of this shape",
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "asn_range": {
+  "model": "NetBoxASNRange",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "bookmark": {
+  "model": "NetBoxBookmark",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 4
+ },
+ "cable": {
+  "model": "NetBoxCable",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 13,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 13,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "cable_bundle": {
+  "model": "NetBoxCableBundle",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "circuit": {
+  "model": "NetBoxCircuit",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 12,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "circuit_group": {
+  "model": "NetBoxCircuitGroup",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "circuit_group_assignment": {
+  "model": "NetBoxCircuitGroupAssignment",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 5,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 2,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "circuit_termination": {
+  "model": "NetBoxCircuitTermination",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 7,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "circuit_type": {
+  "model": "NetBoxCircuitType",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "cluster": {
+  "model": "NetBoxCluster",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 9,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "cluster_group": {
+  "model": "NetBoxClusterGroup",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "cluster_type": {
+  "model": "NetBoxClusterType",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "config_context": {
+  "model": "NetBoxConfigContext",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 17,
+   "left_out": {
+    "data_file": "the factory: NetBoxDataFile: no writable field metadata",
+    "tags": "NetBox: Object with slug=40 does not exist.",
+    "data_source": "NetBox, not kept: NetBox clears it without data_file"
+   }
+  }
+ },
+ "config_context_profile": {
+  "model": "NetBoxConfigContextProfile",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "data_file": "the factory: NetBoxDataFile: no writable field metadata",
+    "data_source": "NetBox, not kept: NetBox clears it without data_file"
+   }
+  }
+ },
+ "config_template": {
+  "model": "NetBoxConfigTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 9,
+   "left_out": {
+    "data_file": "the factory: NetBoxDataFile: no writable field metadata",
+    "environment_params": "NetBox: \"conformance\" is not a permitted Jinja2 environment parameter.",
+    "data_source": "NetBox, not kept: NetBox clears it without data_file"
+   }
+  }
+ },
+ "console_port": {
+  "model": "NetBoxConsolePort",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "console_port_template": {
+  "model": "NetBoxConsolePortTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4,
+   "left_out": {
+    "module_type": "NetBox, beside the others: {\"__all__\": [\"A component template cannot be associated with both a device type and a module type.\"]}"
+   }
+  }
+ },
+ "console_server_port": {
+  "model": "NetBoxConsoleServerPort",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "console_server_port_template": {
+  "model": "NetBoxConsoleServerPortTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4,
+   "left_out": {
+    "module_type": "NetBox, beside the others: {\"__all__\": [\"A component template cannot be associated with both a device type and a module type.\"]}"
+   }
+  }
+ },
+ "contact": {
+  "model": "NetBoxContact",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 9,
+   "left_out": {
+    "link": "NetBox: Enter a valid URL.",
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "contact_assignment": {
+  "model": "NetBoxContactAssignment",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 4,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 2,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "contact_group": {
+  "model": "NetBoxContactGroup",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "contact_role": {
+  "model": "NetBoxContactRole",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "cooling_feed": {
+  "model": "NetBoxCoolingFeed",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 9,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "rack": "NetBox, beside the others: {\"__all__\": [\"Rack zzconformance2188 (zzconformance2190) and cooling source zzconformance2185 (zzconformance2183) are in different sites.\"]}"
+   }
+  }
+ },
+ "cooling_intake": {
+  "model": "NetBoxCoolingIntake",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 11,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "cooling_intake_template": {
+  "model": "NetBoxCoolingIntakeTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8,
+   "left_out": {
+    "module_type": "NetBox, beside the others: {\"__all__\": [\"A component template cannot be associated with both a device type and a module type.\"]}"
+   }
+  }
+ },
+ "cooling_outflow": {
+  "model": "NetBoxCoolingOutflow",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 9,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "cooling_outflow_template": {
+  "model": "NetBoxCoolingOutflowTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 7,
+   "left_out": {
+    "module_type": "NetBox, beside the others: {\"__all__\": [\"A component template cannot be associated with both a device type and a module type.\"]}"
+   }
+  }
+ },
+ "cooling_source": {
+  "model": "NetBoxCoolingSource",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "custom_field": {
+  "model": "NetBoxCustomField",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 15,
+   "left_out": {
+    "default": "NetBox: Invalid default value \"{'conformance': 'zzconformance3142'}\": Value must match regex 'zzconformance3147'",
+    "validation_minimum": "NetBox: A minimum value may be set only for numeric fields",
+    "validation_maximum": "NetBox: A maximum value may be set only for numeric fields",
+    "validation_schema": "NetBox: JSON schema validation is supported only for JSON fields",
+    "choice_set": "NetBox: Choices may be set only on selection fields.",
+    "related_object_type": "NetBox, beside the others: {\"type\": [\"Text fields may not define an object type.\"]}",
+    "related_object_filter": "NetBox: A related object filter can be defined only for object fields."
+   }
+  }
+ },
+ "custom_field_choice_set": {
+  "model": "NetBoxCustomFieldChoiceSet",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "choice_colors": "NetBox: {\"conformance\": [\"\\\"zzconformance3399\\\" is not a valid choice.\"]}"
+   }
+  }
+ },
+ "custom_link": {
+  "model": "NetBoxCustomLink",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6
+  }
+ },
+ "data_source": {
+  "model": "NetBoxDataSource",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "device": {
+  "model": "NetBoxDevice",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 5,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 21,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "rack": "NetBox: Rack zzconformance3623 does not belong to site zzconformance3620.",
+    "face": "NetBox: Cannot select a rack face without assigning a rack.",
+    "position": "NetBox: Cannot select a rack position without assigning a rack.",
+    "primary_ip4": "NetBox: The specified IP address (10.14.234.1/24) is not assigned to this device.",
+    "primary_ip6": "NetBox: 10.15.38.1/24 is not an IPv6 address.",
+    "oob_ip": "NetBox: The specified IP address (10.15.96.1/24) is not assigned to this device."
+   }
+  }
+ },
+ "device_bay": {
+  "model": "NetBoxDeviceBay",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "installed_device": "NetBox: Cannot install a device in a disabled device bay."
+   }
+  }
+ },
+ "device_bay_template": {
+  "model": "NetBoxDeviceBayTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 3
+  }
+ },
+ "device_interface": {
+  "model": "NetBoxInterface",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 20,
+   "left_out": {
+    "mac_address": "the factory: NetBoxInterface.mac_address: no way to synthesise a value for an API-only field of this shape",
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "tagged_vlans": "NetBox: Interface mode does not support tagged vlans",
+    "qinq_svlan": "NetBox: Interface mode does not support q-in-q service vlan",
+    "channels": "NetBox, beside the others: {\"__all__\": [\"An interface cannot be both channelized and bound to a channel on a parent interface.\"]}",
+    "channel_id": "NetBox: A channel ID cannot be assigned to a virtual, LAG, bridge, or wireless interface.",
+    "poe_mode": "NetBox: Virtual interfaces cannot have a PoE mode.",
+    "poe_type": "NetBox: Virtual interfaces cannot have a PoE type.",
+    "rf_role": "NetBox: Wireless role may be set only on wireless interfaces.",
+    "parent": "NetBox: The selected parent interface (zzconformance6971) belongs to a different device (zzconformance6961 zzconformance6963 (162))",
+    "bridge": "NetBox: The selected bridge interface (zzconformance7116) belongs to a different device (zzconformance7106 zzconformance7108 (169)).",
+    "lag": "NetBox: Virtual interfaces cannot have a parent LAG interface.",
+    "rf_channel": "NetBox: Channel may be set only on wireless interfaces.",
+    "rf_channel_frequency": "NetBox: Channel frequency may be set only on wireless interfaces.",
+    "rf_channel_width": "NetBox: Channel width may be set only on wireless interfaces."
+   }
+  }
+ },
+ "device_role": {
+  "model": "NetBoxDeviceRole",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "device_type": {
+  "model": "NetBoxDeviceType",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 15,
+   "left_out": {
+    "front_image": "the factory: NetBoxDeviceType.front_image: a file upload, which a JSON body cannot carry",
+    "rear_image": "the factory: NetBoxDeviceType.rear_image: a file upload, which a JSON body cannot carry",
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "event_rule": {
+  "model": "NetBoxEventRule",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "conditions": "NetBox: Invalid logic type: must be 'AND' or 'OR'. Please check documentation."
+   }
+  }
+ },
+ "export_template": {
+  "model": "NetBoxExportTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 7,
+   "left_out": {
+    "data_file": "the factory: NetBoxDataFile: no writable field metadata",
+    "environment_params": "NetBox: \"conformance\" is not a permitted Jinja2 environment parameter.",
+    "data_source": "NetBox, not kept: NetBox clears it without data_file"
+   }
+  }
+ },
+ "fhrp_group": {
+  "model": "NetBoxFHRPGroup",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 7,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "fhrp_group_assignment": {
+  "model": "NetBoxFHRPGroupAssignment",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3
+ },
+ "front_port": {
+  "model": "NetBoxFrontPort",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8,
+   "left_out": {
+    "rear_ports": "the factory: NetBoxFrontPort.rear_ports: no way to synthesise a value for an API-only field of this shape",
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "front_port_template": {
+  "model": "NetBoxFrontPortTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "rear_ports": "the factory: NetBoxFrontPortTemplate.rear_ports: no way to synthesise a value for an API-only field of this shape",
+    "module_type": "NetBox, beside the others: {\"__all__\": [\"A component template cannot be associated with both a device type and a module type.\"]}"
+   }
+  }
+ },
+ "group": {
+  "model": "NetBoxGroup",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 1,
+   "left_out": {
+    "permissions": "NetBox: Incorrect type. Expected pk value, received str."
+   }
+  }
+ },
+ "ike_policy": {
+  "model": "NetBoxIKEPolicy",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "mode": "NetBox, beside the others: {\"__all__\": [\"Mode cannot be used for selected IKE version\"]}"
+   }
+  }
+ },
+ "ike_proposal": {
+  "model": "NetBoxIKEProposal",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "image_attachment": {
+  "model": "NetBoxImageAttachment",
+  "netbox_version": "4.7.6",
+  "status": "no_fixture",
+  "reason": "NetBoxImageAttachment.image: a file upload, which a JSON body cannot carry"
+ },
+ "interface_template": {
+  "model": "NetBoxInterfaceTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6,
+   "left_out": {
+    "module_type": "NetBox, beside the others: {\"__all__\": [\"A component template cannot be associated with both a device type and a module type.\"]}",
+    "channels": "NetBox, beside the others: {\"__all__\": [\"An interface cannot be both channelized and bound to a channel on a parent interface.\"]}",
+    "channel_id": "NetBox: A channel ID cannot be assigned to a virtual, LAG, bridge, or wireless interface.",
+    "poe_mode": "NetBox: Virtual interfaces cannot have a PoE mode.",
+    "poe_type": "NetBox: Virtual interfaces cannot have a PoE type.",
+    "rf_role": "NetBox: Wireless role may be set only on wireless interfaces.",
+    "parent": "NetBox: Parent interface (zzconformance8088) must belong to the same device type"
+   }
+  }
+ },
+ "inventory_item": {
+  "model": "NetBoxInventoryItem",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 12,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "component_type": "NetBox, beside the others: {\"device\": [\"Cannot assign inventory item to component on another device\"]}",
+    "component_id": "NetBox, beside the others: {\"device\": [\"Cannot assign inventory item to component on another device\"]}"
+   }
+  }
+ },
+ "inventory_item_role": {
+  "model": "NetBoxInventoryItemRole",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "inventory_item_template": {
+  "model": "NetBoxInventoryItemTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8
+  }
+ },
+ "ip_address": {
+  "model": "NetBoxIPAddress",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 12,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "ip_range": {
+  "model": "NetBoxIPRange",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 10,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "ipsec_policy": {
+  "model": "NetBoxIPSecPolicy",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "ipsec_profile": {
+  "model": "NetBoxIPSecProfile",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "ipsec_proposal": {
+  "model": "NetBoxIPSecProposal",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "journal_entry": {
+  "model": "NetBoxJournalEntry",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 3,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "l2vpn": {
+  "model": "NetBoxL2VPN",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 9,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "l2vpn_termination": {
+  "model": "NetBoxL2VPNTermination",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 1,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "location": {
+  "model": "NetBoxLocation",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "mac_address": {
+  "model": "NetBoxMACAddress",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "manufacturer": {
+  "model": "NetBoxManufacturer",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "module": {
+  "model": "NetBoxModule",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 14,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 7,
+   "left_out": {
+    "replicate_components": "the factory: NetBoxModule.replicate_components: no way to synthesise a value for an API-only field of this shape",
+    "adopt_components": "the factory: NetBoxModule.adopt_components: no way to synthesise a value for an API-only field of this shape",
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "module_bay": {
+  "model": "NetBoxModuleBay",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "module_bay_template": {
+  "model": "NetBoxModuleBayTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6,
+   "left_out": {
+    "module_type": "NetBox, beside the others: {\"__all__\": [\"A component template cannot be associated with both a device type and a module type.\"]}"
+   }
+  }
+ },
+ "module_bay_type": {
+  "model": "NetBoxModuleBayType",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "module_type": {
+  "model": "NetBoxModuleType",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 13,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "module_type_profile": {
+  "model": "NetBoxModuleTypeProfile",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "notification": {
+  "model": "NetBoxNotification",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 4,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 1
+  }
+ },
+ "notification_group": {
+  "model": "NetBoxNotificationGroup",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 3
+  }
+ },
+ "owner": {
+  "model": "NetBoxOwner",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 3
+  }
+ },
+ "owner_group": {
+  "model": "NetBoxOwnerGroup",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 1
+  }
+ },
+ "permission": {
+  "model": "NetBoxObjectPermission",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 3,
+   "left_out": {
+    "groups": "the factory: NetBoxObjectPermission.groups: no way to synthesise a value for an API-only field of this shape",
+    "users": "the factory: NetBoxObjectPermission.users: no way to synthesise a value for an API-only field of this shape"
+   }
+  }
+ },
+ "platform": {
+  "model": "NetBoxPlatform",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 7,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "power_feed": {
+  "model": "NetBoxPowerFeed",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 13,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "rack": "NetBox, beside the others: {\"__all__\": [\"Rack zzconformance10270 (zzconformance10272) and power panel zzconformance10268 (zzconformance10266) are in different sites.\"]}"
+   }
+  }
+ },
+ "power_outlet": {
+  "model": "NetBoxPowerOutlet",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 11,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "power_outlet_template": {
+  "model": "NetBoxPowerOutletTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 7,
+   "left_out": {
+    "module_type": "NetBox, beside the others: {\"__all__\": [\"A component template cannot be associated with both a device type and a module type.\"]}"
+   }
+  }
+ },
+ "power_panel": {
+  "model": "NetBoxPowerPanel",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "power_port": {
+  "model": "NetBoxPowerPort",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "allocated_draw": "NetBox: Allocated draw cannot exceed the maximum draw (10964W)."
+   }
+  }
+ },
+ "power_port_template": {
+  "model": "NetBoxPowerPortTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "module_type": "NetBox, beside the others: {\"__all__\": [\"A component template cannot be associated with both a device type and a module type.\"]}",
+    "allocated_draw": "NetBox: Allocated draw cannot exceed the maximum draw (11175W)."
+   }
+  }
+ },
+ "prefix": {
+  "model": "NetBoxPrefix",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 13,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "provider": {
+  "model": "NetBoxProvider",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "accounts": "the factory: NetBoxProvider.accounts: no way to synthesise a value for an API-only field of this shape",
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "provider_account": {
+  "model": "NetBoxProviderAccount",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "provider_network": {
+  "model": "NetBoxProviderNetwork",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "rack": {
+  "model": "NetBoxRack",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 28,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "rack_type": "NetBox, not kept: NetBox copies form_factor, width, u_height, starting_unit, weight, max_weight, weight_unit, desc_units, outer_width, outer_height, outer_depth, outer_unit, mounting_depth, cooling_capability, cooling_capacity from it over the values sent"
+   }
+  }
+ },
+ "rack_group": {
+  "model": "NetBoxRackGroup",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "rack_reservation": {
+  "model": "NetBoxRackReservation",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 4,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "rack_role": {
+  "model": "NetBoxRackRole",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "rack_type": {
+  "model": "NetBoxRackType",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 18,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "rear_port": {
+  "model": "NetBoxRearPort",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8,
+   "left_out": {
+    "front_ports": "the factory: NetBoxRearPort.front_ports: no way to synthesise a value for an API-only field of this shape",
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "rear_port_template": {
+  "model": "NetBoxRearPortTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "front_ports": "the factory: NetBoxRearPortTemplate.front_ports: no way to synthesise a value for an API-only field of this shape",
+    "module_type": "NetBox, beside the others: {\"__all__\": [\"A component template cannot be associated with both a device type and a module type.\"]}"
+   }
+  }
+ },
+ "region": {
+  "model": "NetBoxRegion",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "rir": {
+  "model": "NetBoxRIR",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "role": {
+  "model": "NetBoxRole",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "route_target": {
+  "model": "NetBoxRouteTarget",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "saved_filter": {
+  "model": "NetBoxSavedFilter",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6
+  }
+ },
+ "service": {
+  "model": "NetBoxService",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "protocol": "the factory: NetBoxService.protocol: no way to synthesise a value for an API-only field of this shape",
+    "ports": "the factory: NetBoxService.ports: no way to synthesise a value for an API-only field of this shape",
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "service_template": {
+  "model": "NetBoxServiceTemplate",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4,
+   "left_out": {
+    "protocol": "the factory: NetBoxServiceTemplate.protocol: no way to synthesise a value for an API-only field of this shape",
+    "ports": "the factory: NetBoxServiceTemplate.ports: no way to synthesise a value for an API-only field of this shape",
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "site": {
+  "model": "NetBoxSite",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 15,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "site_group": {
+  "model": "NetBoxSiteGroup",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "subscription": {
+  "model": "NetBoxSubscription",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 4
+ },
+ "table_config": {
+  "model": "NetBoxTableConfig",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "ordering": "NetBox: Unknown column: zzconformance12786"
+   }
+  }
+ },
+ "tag": {
+  "model": "NetBoxTag",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4
+  }
+ },
+ "tenant": {
+  "model": "NetBoxTenant",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "tenant_group": {
+  "model": "NetBoxTenantGroup",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "token": {
+  "model": "NetBoxToken",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6,
+   "left_out": {
+    "expires": "NetBox, beside the others: {\"__all__\": [\"Invalid pepper ID: 12935. Check configured API_TOKEN_PEPPERS.\", \"Constraint \\u201cenforce_version_dependent_fields\\u201d is violated.\"]}",
+    "pepper_id": "NetBox, beside the others: {\"__all__\": [\"Invalid pepper ID: 12966. Check configured API_TOKEN_PEPPERS.\", \"Constraint \\u201cenforce_version_dependent_fields\\u201d is violated.\"]}"
+   }
+  }
+ },
+ "tunnel": {
+  "model": "NetBoxTunnel",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "tunnel_group": {
+  "model": "NetBoxTunnelGroup",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "tunnel_termination": {
+  "model": "NetBoxTunnelTermination",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 2,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "user": {
+  "model": "NetBoxUser",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 8
+  }
+ },
+ "virtual_chassis": {
+  "model": "NetBoxVirtualChassis",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "virtual_circuit": {
+  "model": "NetBoxVirtualCircuit",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 4,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "provider_account": "NetBox: The assigned account must belong to the provider of the assigned network."
+   }
+  }
+ },
+ "virtual_circuit_termination": {
+  "model": "NetBoxVirtualCircuitTermination",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 11,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 3,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "virtual_circuit_type": {
+  "model": "NetBoxVirtualCircuitType",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "virtual_device_context": {
+  "model": "NetBoxVirtualDeviceContext",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 6,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 6,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "primary_ip4": "NetBox: Primary IP address must belong to an interface on the assigned device.",
+    "primary_ip6": "NetBox: 10.55.150.1/24 is not an IPv6 address."
+   }
+  }
+ },
+ "virtual_disk": {
+  "model": "NetBoxVirtualDisk",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 3,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "virtual_machine": {
+  "model": "NetBoxVirtualMachine",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 18,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "device": "NetBox: The selected device (zzconformance14454 zzconformance14456 (317)) is not assigned to this cluster (zzconformance14447).",
+    "primary_ip4": "NetBox: The specified IP address (10.56.176.1/24) is not assigned to this VM.",
+    "primary_ip6": "NetBox: Must be an IPv6 address. (10.56.220.1/24 is an IPv4 address.)"
+   }
+  }
+ },
+ "virtual_machine_interface": {
+  "model": "NetBoxVMInterface",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 3,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 12,
+   "left_out": {
+    "mac_address": "the factory: NetBoxVMInterface.mac_address: no way to synthesise a value for an API-only field of this shape",
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "qinq_svlan": "NetBox: Only Q-in-Q interfaces may specify a service VLAN.",
+    "parent": "NetBox: The selected parent interface (zzconformance13584) belongs to a different virtual machine (zzconformance13580)."
+   }
+  }
+ },
+ "virtual_machine_type": {
+  "model": "NetBoxVirtualMachineType",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 7,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "vlan": {
+  "model": "NetBoxVLAN",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 10,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "qinq_svlan": "NetBox: Only Q-in-Q customer VLANs maybe assigned to a service VLAN."
+   }
+  }
+ },
+ "vlan_group": {
+  "model": "NetBoxVLANGroup",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 7,
+   "left_out": {
+    "vid_ranges": "NetBox: {\"0\": [\"Ranges must be specified in the form (lower, upper).\"]}",
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "vlan_translation_policy": {
+  "model": "NetBoxVLANTranslationPolicy",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 4,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "vlan_translation_rule": {
+  "model": "NetBoxVLANTranslationRule",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 2,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 2,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "vrf": {
+  "model": "NetBoxVRF",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 9,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "webhook": {
+  "model": "NetBoxWebhook",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 10,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}",
+    "ca_file_path": "NetBox: Do not specify a CA certificate file if SSL verification is disabled."
+   }
+  }
+ },
+ "wireless_lan": {
+  "model": "NetBoxWirelessLAN",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 13,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "wireless_lan_group": {
+  "model": "NetBoxWirelessLANGroup",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 1,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 5,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ },
+ "wireless_link": {
+  "model": "NetBoxWirelessLink",
+  "netbox_version": "4.7.6",
+  "status": "fixture",
+  "objects": 13,
+  "fullest": {
+   "status": "fixture",
+   "optional_fields": 12,
+   "left_out": {
+    "custom_fields": "NetBox: {\"conformance\": \"Custom field 'conformance' does not exist for this object type.\"}"
+   }
+  }
+ }
+}

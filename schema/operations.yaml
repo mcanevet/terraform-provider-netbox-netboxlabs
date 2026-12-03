@@ -1,0 +1,150 @@
+operations_version: 3
+description: >-
+  Operations NetBox offers beyond plain CRUD, the dependency cycles its
+  validation creates, and the secrets the provider treats as such beyond the
+  ones the data model marks. The data model describes NetBox's persistent
+  state; the allocation endpoints are imperative affordances layered over it,
+  the cycles come from model clean() logic rather than from the schema, and a
+  secret NetBox's own code does not treat as one is a provider decision, so
+  none of these can be derived from the data model and all are declared here.
+  compile_ir.py validates every name below against the data model and carries
+  the result into the IR; see design/allocation.md and design/secrets.md for
+  the runtime contracts.
+
+# Allocators add an `allocate_from` attribute to their model's resource: the
+# resource is created by the allocation endpoint instead of the list endpoint.
+# Verified against NetBox 4.7 ipam/api/views.py (AvailableObjectsView and its
+# subclasses).
+allocators:
+  NetBoxIPAddress:
+    allocates: address
+    # NetBox sets these from the source on every allocation, overwriting any
+    # value sent: an address takes its prefix's or range's VRF.
+    inherits: [vrf]
+    sources:
+      - attribute: prefix
+        target: NetBoxPrefix
+        path: ipam/prefixes/{id}/available-ips/
+      - attribute: ip_range
+        target: NetBoxIPRange
+        path: ipam/ip-ranges/{id}/available-ips/
+    options:
+      - attribute: prefix_length
+        kind: int
+        required: false
+        description: Mask length of the allocated address. Defaults to the source's own mask length.
+
+  NetBoxPrefix:
+    allocates: prefix
+    inherits: [vrf]
+    sources:
+      - attribute: prefix
+        target: NetBoxPrefix
+        path: ipam/prefixes/{id}/available-prefixes/
+    options:
+      # Unlike an address, the caller must say how big a block it wants.
+      - attribute: prefix_length
+        kind: int
+        required: true
+        description: Mask length of the prefix to allocate.
+
+  NetBoxVLAN:
+    allocates: vid
+    inherits: [group]
+    sources:
+      - attribute: vlan_group
+        target: NetBoxVLANGroup
+        path: ipam/vlan-groups/{id}/available-vlans/
+
+  NetBoxASN:
+    allocates: asn
+    inherits: [rir]
+    sources:
+      - attribute: asn_range
+        target: NetBoxASNRange
+        path: ipam/asn-ranges/{id}/available-asns/
+
+# How every allocator above behaves on the wire.
+allocation:
+  # The POST body accepts the writable fields of the allocated model, so the
+  # object lands fully formed in one call. Splitting it into create-then-update,
+  # as the community provider does, leaves a window where the object exists with
+  # default status and tenancy, and fails the apply with an unrecorded object if
+  # the second call errors.
+  accepts_full_payload: true
+  # NetBox serialises allocation per source with a Postgres advisory lock, so
+  # parallel applies cannot be handed the same value.
+  server_serialised: true
+  # Insufficient space is a 409 with {"detail": "Insufficient resources are
+  # available to satisfy the request"}. It is deterministic, so never retried.
+  exhausted_status: 409
+  # An allocation POST is retried only when NetBox refused it outright. After a
+  # 5xx or a dropped connection the object may exist, and retrying would
+  # allocate a second one.
+  retry_on_status: [429]
+
+# Fields that must point at something created after the object that holds
+# them. Each gets a resource of its own that sets the field once both exist,
+# and the field becomes optional-and-computed on the parent so the two never
+# disagree. NetBox requires a primary or out-of-band IP to be assigned to one
+# of the object's own interfaces (Device.clean() and VirtualDeviceContext.clean()
+# in dcim/models/devices.py, VirtualMachine.clean() in
+# virtualization/models/virtualmachines.py), so
+# device -> primary_ip4 -> ip_address -> interface -> device is a cycle no
+# single resource can apply. A primary MAC address must be assigned to the
+# interface itself (BaseInterface.clean() in dcim/models/device_components.py,
+# shared by VM interfaces), so interface -> primary_mac_address -> mac_address
+# -> interface is the same cycle. A virtual chassis's master must be one of its
+# members (VirtualChassis.clean() in dcim/models/devices.py), so
+# virtual_chassis -> master -> device -> virtual_chassis is one too. `requires`
+# says what NetBox requires of the value, with {noun} for the parent; the
+# default is an IP's rule.
+attachments:
+  - model: NetBoxDevice
+    field: primary_ip4
+  - model: NetBoxDevice
+    field: primary_ip6
+  - model: NetBoxDevice
+    field: oob_ip
+  - model: NetBoxVirtualMachine
+    field: primary_ip4
+  - model: NetBoxVirtualMachine
+    field: primary_ip6
+  - model: NetBoxVirtualDeviceContext
+    field: primary_ip4
+  - model: NetBoxVirtualDeviceContext
+    field: primary_ip6
+  - model: NetBoxInterface
+    field: primary_mac_address
+    requires: assigned to the {noun} itself
+  - model: NetBoxVMInterface
+    field: primary_mac_address
+    requires: assigned to the {noun} itself
+  - model: NetBoxVirtualChassis
+    field: master
+    requires: a member of the {noun}
+
+# Secrets follow HashiCorp's convention for them (design/secrets.md):
+# - a field NetBox never returns is write-only, and its attribute is
+#   <name>_wo with <name>_wo_version beside it to send a new value, so
+#   netbox_user's `password` is `password_wo`;
+# - a field NetBox returns keeps its name and is marked sensitive, beside a
+#   write-only <name>_wo and <name>_wo_version for keeping it out of state.
+# These names differ from NetBox's on purpose; do not rename them back.
+#
+# The data model marks the fields NetBox's own code treats as secrets
+# (`sensitive`, and `sensitive_keys` for a JSON field's secret keys). This
+# list adds the ones the provider treats as secrets although NetBox does not;
+# compile_ir.py refuses an entry the data model marks already. It stops when
+# a field whose name suggests a secret is marked nowhere and not reviewed
+# below, so a NetBox release that adds one forces a decision here.
+secrets:
+  # NetBox neither hides nor uses it, but it is the authentication key a
+  # router running HSRP, VRRP or GLBP is configured with.
+  NetBoxFHRPGroup.auth_key: The group's authentication key.
+
+# Fields whose names suggest a secret but that hold none.
+not_secrets:
+  NetBoxToken.key: >-
+    The token's public identifier. The secret half is `token`, which NetBox
+    returns once, in the create response.

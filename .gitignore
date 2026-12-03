@@ -1,0 +1,20 @@
+# Upstream repos are cloned here for reference, not vendored.
+/repos/
+
+# Generated compatibility artifacts
+/build/
+*.pyc
+__pycache__/
+.venv/
+
+# Disposable acceptance-test NetBox, and the token it mints
+/testing/.netbox-docker/
+/testing/.env
+
+# Provider build output
+/terraform-provider-netbox
+/dist/
+/local.mk
+
+# macOS Finder metadata
+.DS_Store

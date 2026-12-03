@@ -1,0 +1,331 @@
+# How a configuration for the community provider, e-breuninger/netbox, becomes
+# one for this provider. netbox-migrate applies it, and
+# docs/guides/migrating-from-e-breuninger.md explains the steps around it.
+#
+# Only the exceptions are listed. An attribute with no entry keeps its name if
+# this provider's resource has it, which most references do, since both name
+# them <name>_id and <name>_ids; otherwise <name> becomes <name>_id, a plural
+# <names> becomes <name>_ids, and color_hex becomes color. custom_fields, a
+# map of strings there, is JSON here, so its value is wrapped in jsonencode().
+#
+# A type's unset lists, in this provider's names, values the community
+# provider sent when the configuration left the attribute out, where NetBox's
+# own default differs. The rewrite writes them in, so NetBox keeps them.
+#
+# An attribute entry is one of:
+#   new_name                  rename it
+#   {to: path, set: {...}}    rename it, and set literal attributes beside it
+#   {to: path, list: true}    wrap its value in a list
+#   {drop: why}               comment it out, and report why
+# A path can reach into an object, allocate_from.prefix, or into a list of one
+# object, rear_ports[0].rear_port. tests check every attribute of the version
+# below has a mapping and that every target exists.
+source: e-breuninger/netbox
+version: 5.8.0
+
+provider:
+  strip_trailing_slashes_from_url: {drop: this provider handles a trailing slash in server_url itself}
+
+
+# Applies to every resource and data source.
+everywhere:
+  tags_all: {drop: "this provider's tags leave out the provider's default_tags; read the object through its data source to see every tag"}
+
+resources:
+  netbox_available_ip_address:
+    to: netbox_ip_address
+    attributes:
+      prefix_id: allocate_from.prefix
+      ip_range_id: allocate_from.ip_range
+      ip_address: address
+      object_type: assigned_object_type
+      interface_id: assigned_object_id
+      device_interface_id: {to: assigned_object_id, set: {assigned_object_type: dcim.interface}}
+      virtual_machine_interface_id: {to: assigned_object_id, set: {assigned_object_type: virtualization.vminterface}}
+  netbox_available_prefix:
+    to: netbox_prefix
+    attributes:
+      parent_prefix_id: allocate_from.prefix
+      prefix_length: allocate_from.prefix_length
+      site_id: {to: scope_id, set: {scope_type: dcim.site}}
+      location_id: {to: scope_id, set: {scope_type: dcim.location}}
+      region_id: {to: scope_id, set: {scope_type: dcim.region}}
+      site_group_id: {to: scope_id, set: {scope_type: dcim.sitegroup}}
+  netbox_available_vlan:
+    to: netbox_vlan
+    attributes:
+      group_id: allocate_from.vlan_group
+  netbox_cable:
+    blocks:
+      a_termination: a_terminations
+      b_termination: b_terminations
+  netbox_circuit_provider:
+    to: netbox_provider
+  netbox_circuit_provider_network:
+    to: netbox_provider_network
+  netbox_circuit_termination:
+    attributes:
+      site_id: {to: termination_id, set: {termination_type: dcim.site}}
+      location_id: {to: termination_id, set: {termination_type: dcim.location}}
+      region_id: {to: termination_id, set: {termination_type: dcim.region}}
+      site_group_id: {to: termination_id, set: {termination_type: dcim.sitegroup}}
+      provider_network_id: {to: termination_id, set: {termination_type: circuits.providernetwork}}
+  netbox_cluster:
+    attributes:
+      cluster_group_id: group_id
+      cluster_type_id: type_id
+      site_id: {to: scope_id, set: {scope_type: dcim.site}}
+      location_id: {to: scope_id, set: {scope_type: dcim.location}}
+      region_id: {to: scope_id, set: {scope_type: dcim.region}}
+      site_group_id: {to: scope_id, set: {scope_type: dcim.sitegroup}}
+  netbox_contact:
+    attributes:
+      group_id: {to: group_ids, list: true}
+  netbox_contact_assignment:
+    attributes:
+      content_type: object_type
+  netbox_custom_field:
+    attributes:
+      content_types: object_types
+  netbox_custom_field_choice_set:
+    attributes:
+      custom_fields: {drop: "NetBox's custom field choice sets take no custom fields"}
+  netbox_device:
+    attributes:
+      rack_face: face
+      rack_position: position
+      virtual_chassis_position: vc_position
+      virtual_chassis_priority: vc_priority
+      virtual_chassis_master: {drop: set master on the netbox_virtual_chassis instead}
+      primary_ipv4: primary_ip4_id
+      primary_ipv6: primary_ip6_id
+  netbox_device_console_port:
+    to: netbox_console_port
+  netbox_device_console_server_port:
+    to: netbox_console_server_port
+  netbox_device_front_port:
+    to: netbox_front_port
+    attributes:
+      rear_port_id: rear_ports[0].rear_port
+      rear_port_position: rear_ports[0].rear_port_position
+    defaults:
+      rear_ports[0].position: 1
+      rear_ports[0].rear_port_position: 1
+  netbox_device_interface:
+    attributes:
+      lag_device_interface_id: lag_id
+      parent_device_interface_id: parent_id
+      mgmtonly: mgmt_only
+      mac_addresses: {drop: "use netbox_mac_address objects, or the interface's primary_mac_address"}
+  netbox_device_interface_primary_mac_address:
+    attributes:
+      interface_id: device_interface_id
+      mac_address_id: primary_mac_address_id
+  netbox_device_module_bay:
+    to: netbox_module_bay
+  netbox_device_oob_ip:
+    attributes:
+      ip_address_id: oob_ip_id
+  netbox_device_power_outlet:
+    to: netbox_power_outlet
+  netbox_device_power_port:
+    to: netbox_power_port
+  netbox_device_primary_ip:
+    by: ip_address_version
+    default: "4"
+    variants:
+      "4":
+        to: netbox_device_primary_ip4
+        attributes:
+          ip_address_id: primary_ip4_id
+      "6":
+        to: netbox_device_primary_ip6
+        attributes:
+          ip_address_id: primary_ip6_id
+  netbox_device_rear_port:
+    to: netbox_rear_port
+  netbox_device_role:
+    unset: {vm_role: false}
+  netbox_device_tag:
+    unsupported: add the tag to the netbox_device's tags instead
+  netbox_device_type:
+    unset: {is_full_depth: false}
+  netbox_event_rule:
+    attributes:
+      content_types: object_types
+  netbox_interface:
+    to: netbox_virtual_machine_interface
+    attributes:
+      bridge_interface_id: bridge_id
+      type: {drop: "NetBox's virtual machine interfaces have no type"}
+  netbox_ip_address:
+    attributes:
+      ip_address: address
+      object_type: assigned_object_type
+      interface_id: assigned_object_id
+      device_interface_id: {to: assigned_object_id, set: {assigned_object_type: dcim.interface}}
+      virtual_machine_interface_id: {to: assigned_object_id, set: {assigned_object_type: virtualization.vminterface}}
+      nat_inside_address_id: nat_inside_id
+      nat_outside_addresses: {drop: "read nat_outside through the netbox_ip_address data source"}
+  netbox_ipam_role:
+    to: netbox_role
+    unset: {weight: 0}
+  netbox_mac_address:
+    attributes:
+      object_type: assigned_object_type
+      interface_id: assigned_object_id
+      device_interface_id: {to: assigned_object_id, set: {assigned_object_type: dcim.interface}}
+      virtual_machine_interface_id: {to: assigned_object_id, set: {assigned_object_type: virtualization.vminterface}}
+  netbox_power_feed:
+    attributes:
+      max_percent_utilization: max_utilization
+  netbox_prefix:
+    attributes:
+      site_id: {to: scope_id, set: {scope_type: dcim.site}}
+      location_id: {to: scope_id, set: {scope_type: dcim.location}}
+      region_id: {to: scope_id, set: {scope_type: dcim.region}}
+      site_group_id: {to: scope_id, set: {scope_type: dcim.sitegroup}}
+  netbox_primary_ip:
+    by: ip_address_version
+    default: "4"
+    variants:
+      "4":
+        to: netbox_virtual_machine_primary_ip4
+        attributes:
+          ip_address_id: primary_ip4_id
+      "6":
+        to: netbox_virtual_machine_primary_ip6
+        attributes:
+          ip_address_id: primary_ip6_id
+  netbox_rack_type:
+    attributes:
+      mounting_depth_mm: mounting_depth
+  netbox_region:
+    attributes:
+      parent_region_id: parent_id
+  netbox_service:
+    attributes:
+      device_id: {to: parent_object_id, set: {parent_object_type: dcim.device}}
+      virtual_machine_id: {to: parent_object_id, set: {parent_object_type: virtualization.virtualmachine}}
+      port: {to: ports, list: true}
+  netbox_site:
+    attributes:
+      timezone: time_zone
+  netbox_tag:
+    attributes:
+      tags: {drop: "NetBox's tags cannot themselves be tagged"}
+  netbox_token:
+    unset: {write_enabled: false}
+    attributes:
+      key: {drop: "NetBox 4.7 chooses a token's secret and ignores one sent, so the token keeps the secret it has; see Tokens in the migration guide"}
+  netbox_user:
+    attributes:
+      active: is_active
+      staff: {drop: "NetBox 4.7's API has no staff flag"}
+      password: password_wo
+  netbox_virtual_disk:
+    attributes:
+      size_mb: size
+  netbox_virtual_machine:
+    attributes:
+      disk_size_mb: disk
+      memory_mb: memory
+      primary_ipv4: primary_ip4_id
+      primary_ipv6: primary_ip6_id
+  netbox_virtual_machine_interface_primary_mac_address:
+    attributes:
+      interface_id: virtual_machine_interface_id
+      mac_address_id: primary_mac_address_id
+  netbox_vpn_tunnel:
+    to: netbox_tunnel
+    attributes:
+      tunnel_group_id: group_id
+  netbox_vpn_tunnel_group:
+    to: netbox_tunnel_group
+  netbox_vpn_tunnel_termination:
+    to: netbox_tunnel_termination
+    attributes:
+      device_interface_id: {to: termination_id, set: {termination_type: dcim.interface}}
+      virtual_machine_interface_id: {to: termination_id, set: {termination_type: virtualization.vminterface}}
+      outside_ip_address_id: outside_ip_id
+
+# A data source with `results` lists objects: its filter blocks become this
+# provider's `filters`, name_regex a name__regex filter, and references into
+# its results use the item resource's mapping, plus item_attributes. Any other
+# data source reads one object, and keeps its type where this provider's data
+# source takes the same lookups. Where it does not, the lookup goes through
+# the list data source, and references become one(data.<list>.<name>.results),
+# which fails unless exactly one object matches, as the community provider's
+# data sources do; `filters` names the NetBox filter for each lookup that is
+# not already one.
+data_sources:
+  netbox_asns: {results: asns, item: netbox_asn}
+  netbox_available_prefix:
+    unsupported: give the netbox_prefix allocate_from instead, which has NetBox choose the prefix
+  netbox_circuit_provider_network:
+    to: netbox_provider_network
+  netbox_circuit_provider_networks:
+    to: netbox_provider_networks
+    results: provider_networks
+    item: netbox_circuit_provider_network
+    item_attributes: {provider_network_id: id}
+  netbox_cluster:
+    filters: {cluster_group_id: group_id}
+  netbox_clusters:
+    results: clusters
+    item: netbox_cluster
+    item_attributes: {cluster_id: id}
+  netbox_contact:
+    attributes:
+      slug: {drop: "NetBox contacts have no slug, and 5.x looked contacts up by name only"}
+  netbox_device_interfaces: {results: interfaces, item: netbox_device_interface}
+  netbox_device_power_outlets: {to: netbox_power_outlets, results: power_outlets, item: netbox_device_power_outlet}
+  netbox_device_power_ports: {to: netbox_power_ports, results: power_ports, item: netbox_device_power_port}
+  netbox_device_render_config:
+    unsupported: this provider does not render config templates; NetBox's render-config endpoint does
+  netbox_devices:
+    results: devices
+    item: netbox_device
+    item_attributes: {device_id: id}
+  netbox_interfaces:
+    to: netbox_virtual_machine_interfaces
+    results: interfaces
+    item: netbox_interface
+    item_attributes: {vm_id: virtual_machine_id}
+  netbox_ip_addresses: {results: ip_addresses, item: netbox_ip_address}
+  netbox_ip_ranges: {results: ip_ranges, item: netbox_ip_range}
+  netbox_ipam_role:
+    to: netbox_role
+  netbox_locations: {results: locations, item: netbox_location}
+  netbox_manufacturers: {results: manufacturers, item: netbox_manufacturer}
+  netbox_prefix:
+    filters: {cidr: prefix}
+  netbox_prefixes: {results: prefixes, item: netbox_prefix}
+  netbox_racks: {results: racks, item: netbox_rack}
+  netbox_route_target:
+    attributes:
+      tags: {drop: "5.x looked route targets up by name only, not by tags"}
+  netbox_tags:
+    results: tags
+    item: netbox_tag
+    item_attributes: {tag_id: id}
+  netbox_tenants: {results: tenants, item: netbox_tenant}
+  netbox_virtual_disk: {to: netbox_virtual_disks, results: virtual_disks, item: netbox_virtual_disk}
+  netbox_virtual_machines:
+    results: vms
+    item: netbox_virtual_machine
+    item_attributes: {vm_id: id}
+  netbox_vlan:
+    filters: {tenant: tenant_id, role: role_id}
+  netbox_vlan_groups: {results: vlan_groups, item: netbox_vlan_group}
+  netbox_vlans: {results: vlans, item: netbox_vlan}
+  netbox_vpn_tunnel:
+    to: netbox_tunnel
+    filters: {tunnel_group_id: group_id, tunnel_id: id, encapsualation: encapsulation}
+  netbox_vpn_tunnel_group:
+    to: netbox_tunnel_group
+  netbox_vpn_tunnel_terminations:
+    to: netbox_tunnel_terminations
+    results: terminations
+    item: netbox_vpn_tunnel_termination
+  netbox_vrfs: {results: vrfs, item: netbox_vrf}

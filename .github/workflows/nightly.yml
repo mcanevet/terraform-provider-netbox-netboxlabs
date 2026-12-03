@@ -1,0 +1,61 @@
+name: Nightly acceptance
+
+# Every resource against every NetBox version the provider supports, with the
+# newest Terraform. Each run keeps its coverage report.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    # GitHub schedules only the default branch, develop, which takes the work
+    # at launch; until then, pushing seed to nightly runs this.
+    branches: [nightly]
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    name: "NetBox ${{ matrix.netbox }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        netbox: ["4.6.0", "4.6.1", "4.6.2", "4.6.3", "4.6.4", "4.6.5", "4.6.6", "4.6.7", "4.6.8", "4.6.9", "4.6.10",
+                 "4.7.0", "4.7.1", "4.7.2", "4.7.3", "4.7.4", "4.7.5", "4.7.6"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: true
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_wrapper: false
+      - run: testing/netbox.sh up ${{ matrix.netbox }}
+      - name: Acceptance tests
+        run: |
+          set -a; . testing/.env; set +a
+          terraform version
+          TF_ACC=1 go test ./internal/provider/ -run TestAcc -count=1 -timeout 50m -json > acc.json
+      - name: Migration from the community provider
+        run: |
+          set -a; . testing/.env; set +a
+          TF_ACC=1 go test ./internal/migrate/ -run TestAcc -count=1 -timeout 20m -v
+      - if: always()
+        name: Coverage report
+        run: |
+          if [ -f build/ir.json ]; then
+            python3 tooling/coverage.py acc.json && cat COVERAGE.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "build/ir.json is not in this checkout; the coverage report is produced locally."
+          fi
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: coverage-netbox-${{ matrix.netbox }}
+          path: |
+            COVERAGE.md
+            acc.json

@@ -1,0 +1,21 @@
+overrides_version: 1
+description: >-
+  NetBox behaviour the data model does not record yet, observed directly. Each
+  entry uses the data model's own keys (normalisation and supplied_by_netbox
+  on a field, immutable_references on a model), names its evidence, and is
+  deleted once the data model records the same fact; compile_ir.py lists every
+  entry it applies.
+
+models: {}
+fields:
+  NetBoxUser.last_login:
+    evidence: >-
+      NetBox 4.7.6 replaces Django's update_last_login receiver with its own,
+      under the same dispatch_uid, which returns in maintenance mode and
+      otherwise calls Django's (users/signals.py#L28-L42 on v4.7.6), so a
+      login still sets last_login. The data model records this for 4.6.0 to
+      4.7.5 but not 4.7.6, because the extractor reads the receiver's own
+      writes and does not follow its call to Django's.
+    supplied_by_netbox:
+      - mechanism: authentication
+        overwrites_sent_value: true

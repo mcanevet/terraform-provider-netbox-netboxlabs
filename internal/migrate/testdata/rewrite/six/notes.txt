@@ -1,0 +1,4 @@
+testdata/rewrite/six/input.tf:7: required_providers.netbox: now netboxlabs/netbox, version ">= 0.1.0"; pin the version you test with
+testdata/rewrite/six/input.tf:39: netbox_site.dc: tags are set by name here and by slug in 6.0; where a tag's name differs from its slug, write the name
+testdata/rewrite/six/input.tf:218: netbox_user.u: password is now the write-only password_wo, which Terraform never stores; add password_wo_version and change it to send a new password
+testdata/rewrite/six/input.tf:311: data.netbox_device.by_slugs: netbox_device cannot look objects up by what this configuration gives, so it searches netbox_devices with filters instead, and references read one(data.netbox_devices.by_slugs.results)

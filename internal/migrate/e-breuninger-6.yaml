@@ -1,0 +1,1738 @@
+# How a configuration for the community provider's 6.0 becomes one for this
+# provider.
+# netbox-migrate chooses this mapping when the configuration's version
+# constraint for e-breuninger/netbox names 6.x, or with -from 6; the 5.x
+# mapping is e-breuninger.yaml, and its header explains the forms an entry
+# takes. Three more forms serve 6.0's shapes:
+#   {to: path, for: template}     rewrite each item of a list through the template, which names it item:
+#                                 a literal list item by item, anything else with a for expression
+#   {to: path, terminations: true}  a cable side's {object_type, ids} object as a list of terminations
+#   {to: path, note: text}        keep it, and report the note
+# and a type can choose its variant by which of by_parent is set and the
+# address family of the IP address family_of refers to.
+#
+# 6.0 names references with _id and _ids as this provider does, so most
+# attributes need no entry. tests check every attribute of the version below
+# has a mapping and that every target exists.
+source: e-breuninger/netbox
+version: 6.0.1
+provider:
+  strip_trailing_slashes_from_url:
+    drop: this provider handles a trailing slash in server_url itself
+  netbox_l2vpn: name
+  netbox_location: name
+  netbox_manufacturer: name
+  netbox_platform: name
+  netbox_rack_group: name
+  netbox_rack_role: name
+  netbox_rack_type: model
+  netbox_region: name
+  netbox_rir: name
+  netbox_site: name
+  netbox_site_group: name
+  netbox_tag: name
+  netbox_tenant: name
+  netbox_tenant_group: name
+  netbox_virtual_circuit_type: name
+  netbox_virtual_machine_type: name
+  netbox_vlan_group: name
+  netbox_vpn_tunnel_group: name
+  netbox_wireless_lan_group: name
+everywhere:
+  tags_all:
+    drop: this provider's tags leave out the provider's default_tags; read the object through its data source to see every
+      tag
+  tags:
+    to: tags
+    note: tags are set by name here and by slug in 6.0; where a tag's name differs from its slug, write the name
+resources:
+  netbox_asn_range:
+    attributes:
+      asn_count:
+        drop: NetBox never returns it (netbox-community/netbox#23477)
+  netbox_available_asn:
+    to: netbox_asn
+    attributes:
+      asn_range_id: allocate_from.asn_range
+  netbox_available_ip_address:
+    to: netbox_ip_address
+    attributes:
+      device_interface_id:
+        set:
+          assigned_object_type: dcim.interface
+        to: assigned_object_id
+      ip_address: address
+      ip_range_id: allocate_from.ip_range
+      prefix_id: allocate_from.prefix
+      virtual_machine_interface_id:
+        set:
+          assigned_object_type: virtualization.vminterface
+        to: assigned_object_id
+  netbox_available_prefix:
+    to: netbox_prefix
+    attributes:
+      location_id:
+        set:
+          scope_type: dcim.location
+        to: scope_id
+      parent_prefix_id: allocate_from.prefix
+      prefix_length: allocate_from.prefix_length
+      region_id:
+        set:
+          scope_type: dcim.region
+        to: scope_id
+      site_group_id:
+        set:
+          scope_type: dcim.sitegroup
+        to: scope_id
+      site_id:
+        set:
+          scope_type: dcim.site
+        to: scope_id
+  netbox_available_vlan:
+    to: netbox_vlan
+    attributes:
+      group_id: allocate_from.vlan_group
+  netbox_cable:
+    attributes:
+      a_side:
+        to: a_terminations
+        terminations: true
+      b_side:
+        to: b_terminations
+        terminations: true
+  netbox_circuit:
+    attributes:
+      circuit_provider_account_id: provider_account_id
+      circuit_provider_id: provider_id
+      circuit_type_id: type_id
+      commit_rate_kbps: commit_rate
+  netbox_circuit_group_assignment:
+    attributes:
+      circuit_group_id: group_id
+  netbox_circuit_provider:
+    to: netbox_provider
+  netbox_circuit_provider_account:
+    to: netbox_provider_account
+    attributes:
+      circuit_provider_id: provider_id
+  netbox_circuit_provider_network:
+    to: netbox_provider_network
+    attributes:
+      circuit_provider_id: provider_id
+  netbox_circuit_termination:
+    attributes:
+      location_id:
+        to: termination_id
+        set:
+          termination_type: dcim.location
+      port_speed_kbps: port_speed
+      provider_network_id:
+        to: termination_id
+        set:
+          termination_type: circuits.providernetwork
+      region_id:
+        to: termination_id
+        set:
+          termination_type: dcim.region
+      site_group_id:
+        to: termination_id
+        set:
+          termination_type: dcim.sitegroup
+      site_id:
+        to: termination_id
+        set:
+          termination_type: dcim.site
+      upstream_speed_kbps: upstream_speed
+  netbox_cluster:
+    attributes:
+      cluster_group_id: group_id
+      cluster_type_id: type_id
+      location_id:
+        set:
+          scope_type: dcim.location
+        to: scope_id
+      region_id:
+        set:
+          scope_type: dcim.region
+        to: scope_id
+      site_group_id:
+        set:
+          scope_type: dcim.sitegroup
+        to: scope_id
+      site_id:
+        set:
+          scope_type: dcim.site
+        to: scope_id
+      virtual_machine_count: virtualmachine_count
+  netbox_config_context:
+    attributes:
+      device_role_ids: role_ids
+      tag_slugs: tags
+  netbox_custom_field_choice_set:
+    attributes:
+      extra_choices:
+        to: extra_choices
+        for: '[item.value, item.label]'
+  netbox_device:
+    attributes:
+      rack_face: face
+      rack_position: position
+      virtual_chassis_position: vc_position
+      virtual_chassis_priority: vc_priority
+  netbox_device_console_port:
+    to: netbox_console_port
+  netbox_device_console_server_port:
+    to: netbox_console_server_port
+  netbox_device_front_port:
+    to: netbox_front_port
+    attributes:
+      rear_port_id: rear_ports[0].rear_port
+      rear_port_position: rear_ports[0].rear_port_position
+      rear_ports:
+        to: rear_ports
+        for: '{ position = item.position, rear_port = item.rear_port_id, rear_port_position = item.rear_port_position }'
+    defaults:
+      rear_ports[0].position: 1
+      rear_ports[0].rear_port_position: 1
+  netbox_device_interface:
+    attributes:
+      lag_device_interface_id: lag_id
+      mgmtonly: mgmt_only
+      parent_device_interface_id: parent_id
+  netbox_device_interface_primary_mac_address:
+    attributes:
+      mac_address_id: primary_mac_address_id
+  netbox_device_module_bay:
+    to: netbox_module_bay
+  netbox_device_oob_ip:
+    attributes:
+      ip_address_id: oob_ip_id
+  netbox_device_power_outlet:
+    to: netbox_power_outlet
+  netbox_device_power_port:
+    to: netbox_power_port
+  netbox_device_rear_port:
+    to: netbox_rear_port
+  netbox_device_role:
+    attributes:
+      virtual_machine_count: virtualmachine_count
+  netbox_device_tag:
+    unsupported: add the tag to the netbox_device's tags instead
+  netbox_front_port_template:
+    attributes:
+      rear_port_id: rear_ports[0].rear_port
+      rear_port_position: rear_ports[0].rear_port_position
+      rear_ports:
+        to: rear_ports
+        for: '{ position = item.position, rear_port = item.rear_port_id, rear_port_position = item.rear_port_position }'
+    defaults:
+      rear_ports[0].position: 1
+      rear_ports[0].rear_port_position: 1
+  netbox_ike_policy:
+    attributes:
+      ike_proposal_ids: proposal_ids
+  netbox_inventory_item_role:
+    attributes:
+      inventory_item_count: inventoryitem_count
+  netbox_ip_address:
+    attributes:
+      device_interface_id:
+        set:
+          assigned_object_type: dcim.interface
+        to: assigned_object_id
+      ip_address: address
+      nat_inside_address_id: nat_inside_id
+      virtual_machine_interface_id:
+        set:
+          assigned_object_type: virtualization.vminterface
+        to: assigned_object_id
+  netbox_ipam_role:
+    to: netbox_role
+  netbox_ipsec_policy:
+    attributes:
+      ipsec_proposal_ids: proposal_ids
+  netbox_l2vpn_termination:
+    attributes:
+      device_interface_id:
+        set:
+          assigned_object_type: dcim.interface
+        to: assigned_object_id
+      virtual_machine_interface_id:
+        set:
+          assigned_object_type: virtualization.vminterface
+        to: assigned_object_id
+      vlan_id:
+        to: assigned_object_id
+        set:
+          assigned_object_type: ipam.vlan
+  netbox_location:
+    attributes:
+      depth: _depth
+  netbox_mac_address:
+    attributes:
+      device_interface_id:
+        set:
+          assigned_object_type: dcim.interface
+        to: assigned_object_id
+      virtual_machine_interface_id:
+        set:
+          assigned_object_type: virtualization.vminterface
+        to: assigned_object_id
+  netbox_manufacturer:
+    attributes:
+      device_type_count: devicetype_count
+      inventory_item_count: inventoryitem_count
+      module_type_count: moduletype_count
+  netbox_owner:
+    attributes:
+      owner_group_id: group_id
+  netbox_platform:
+    attributes:
+      virtual_machine_count: virtualmachine_count
+  netbox_power_feed:
+    attributes:
+      max_percent_utilization: max_utilization
+      max_utilization_percent: max_utilization
+  netbox_power_outlet_template:
+    attributes:
+      power_port_template_id: power_port_id
+  netbox_power_panel:
+    attributes:
+      power_feed_count: powerfeed_count
+  netbox_prefix:
+    attributes:
+      location_id:
+        set:
+          scope_type: dcim.location
+        to: scope_id
+      region_id:
+        set:
+          scope_type: dcim.region
+        to: scope_id
+      site_group_id:
+        set:
+          scope_type: dcim.sitegroup
+        to: scope_id
+      site_id:
+        set:
+          scope_type: dcim.site
+        to: scope_id
+  netbox_primary_ip:
+    by_parent:
+    - device_id
+    - virtual_machine_id
+    family_of: ip_address_id
+    variants:
+      device_id/4:
+        to: netbox_device_primary_ip4
+        attributes:
+          ip_address_id: primary_ip4_id
+          ip_address_version:
+            drop: the family follows the address, and chooses the _ip4 or _ip6 resource
+      device_id/6:
+        to: netbox_device_primary_ip6
+        attributes:
+          ip_address_id: primary_ip6_id
+          ip_address_version:
+            drop: the family follows the address, and chooses the _ip4 or _ip6 resource
+      virtual_machine_id/4:
+        to: netbox_virtual_machine_primary_ip4
+        attributes:
+          ip_address_id: primary_ip4_id
+          ip_address_version:
+            drop: the family follows the address, and chooses the _ip4 or _ip6 resource
+      virtual_machine_id/6:
+        to: netbox_virtual_machine_primary_ip6
+        attributes:
+          ip_address_id: primary_ip6_id
+          ip_address_version:
+            drop: the family follows the address, and chooses the _ip4 or _ip6 resource
+  netbox_rack:
+    attributes:
+      power_feed_count: powerfeed_count
+  netbox_rack_type:
+    attributes:
+      mounting_depth_mm: mounting_depth
+  netbox_region:
+    attributes:
+      parent_region_id: parent_id
+  netbox_service:
+    attributes:
+      device_id:
+        to: parent_object_id
+        set:
+          parent_object_type: dcim.device
+      ip_address_ids: ipaddress_ids
+      virtual_machine_id:
+        to: parent_object_id
+        set:
+          parent_object_type: virtualization.virtualmachine
+  netbox_site:
+    attributes:
+      timezone: time_zone
+      virtual_machine_count: virtualmachine_count
+  netbox_tenant:
+    attributes:
+      ip_address_count: ipaddress_count
+      virtual_machine_count: virtualmachine_count
+  netbox_user:
+    attributes:
+      active: is_active
+      password: password_wo
+  netbox_virtual_circuit:
+    attributes:
+      circuit_provider_account_id: provider_account_id
+      circuit_provider_network_id: provider_network_id
+      virtual_circuit_type_id: type_id
+  netbox_virtual_chassis_master:
+    attributes:
+      device_id: master_id
+  netbox_virtual_circuit_termination:
+    attributes:
+      device_interface_id: interface_id
+  netbox_virtual_disk:
+    attributes:
+      size_mb: size
+  netbox_virtual_machine:
+    attributes:
+      disk_size_mb: disk
+      memory_mb: memory
+  netbox_virtual_machine_interface_primary_mac_address:
+    attributes:
+      mac_address_id: primary_mac_address_id
+  netbox_vlan_group:
+    attributes:
+      location_id:
+        set:
+          scope_type: dcim.location
+        to: scope_id
+      region_id:
+        set:
+          scope_type: dcim.region
+        to: scope_id
+      site_group_id:
+        set:
+          scope_type: dcim.sitegroup
+        to: scope_id
+      site_id:
+        set:
+          scope_type: dcim.site
+        to: scope_id
+      vid_ranges:
+        to: vid_ranges
+        for: '[item.start, item.end]'
+  netbox_vlan_translation_rule:
+    attributes:
+      vlan_translation_policy_id: policy_id
+  netbox_vpn_tunnel:
+    to: netbox_tunnel
+    attributes:
+      termination_count: terminations_count
+      tunnel_group_id: group_id
+      vpn_tunnel_group_id: group_id
+  netbox_vpn_tunnel_group:
+    to: netbox_tunnel_group
+  netbox_vpn_tunnel_termination:
+    to: netbox_tunnel_termination
+    attributes:
+      device_interface_id:
+        to: termination_id
+        set:
+          termination_type: dcim.interface
+      outside_ip_address_id: outside_ip_id
+      virtual_machine_interface_id:
+        to: termination_id
+        set:
+          termination_type: virtualization.vminterface
+      vpn_tunnel_id: tunnel_id
+  netbox_vrf:
+    attributes:
+      ip_address_count: ipaddress_count
+  netbox_wireless_lan:
+    attributes:
+      location_id:
+        set:
+          scope_type: dcim.location
+        to: scope_id
+      region_id:
+        set:
+          scope_type: dcim.region
+        to: scope_id
+      site_group_id:
+        set:
+          scope_type: dcim.sitegroup
+        to: scope_id
+      site_id:
+        set:
+          scope_type: dcim.site
+        to: scope_id
+  netbox_wireless_lan_group:
+    attributes:
+      wireless_lan_count: wirelesslan_count
+data_sources:
+  netbox_aggregate:
+    filters:
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      rir_slug: rir
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_aggregates:
+    results: aggregates
+    item: netbox_aggregate
+  netbox_asn:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      provider_slug: provider
+      rir_slug: rir
+      role_slug: role
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_asn_range:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      rir_slug: rir
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_asn_ranges:
+    results: asn_ranges
+    item: netbox_asn_range
+  netbox_asns:
+    results: asns
+    item: netbox_asn
+  netbox_available_prefix:
+    unsupported: give the netbox_prefix allocate_from instead, which has NetBox choose the prefix
+  netbox_cable:
+    filters:
+      bundle_name: bundle
+      device_name: device
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      rack_name: rack
+      site_slug: site
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_cable_bundle:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_cable_bundles:
+    results: cable_bundles
+    item: netbox_cable_bundle
+  netbox_cables:
+    results: cables
+    item: netbox_cable
+  netbox_circuit:
+    filters:
+      circuit_provider_id: provider_id
+      circuit_type_id: type_id
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      provider_slug: provider
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+      type_slug: type
+  netbox_circuit_group:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_circuit_group_assignment:
+    filters:
+      circuit_group_id: group_id
+      group_slug: group
+      provider_slug: provider
+      tag_slug: tag
+  netbox_circuit_group_assignments:
+    results: circuit_group_assignments
+    item: netbox_circuit_group_assignment
+  netbox_circuit_groups:
+    results: circuit_groups
+    item: netbox_circuit_group
+  netbox_circuit_provider:
+    to: netbox_provider
+    filters:
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+  netbox_circuit_provider_account:
+    to: netbox_provider_account
+    filters:
+      circuit_provider_id: provider_id
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      provider_slug: provider
+      tag_slug: tag
+  netbox_circuit_provider_accounts:
+    results: circuit_provider_accounts
+    item: netbox_circuit_provider_account
+    to: netbox_provider_accounts
+  netbox_circuit_provider_network:
+    to: netbox_provider_network
+    filters:
+      circuit_provider_id: provider_id
+      owner_group_name: owner_group
+      owner_name: owner
+      provider_slug: provider
+      tag_slug: tag
+  netbox_circuit_provider_networks:
+    results: circuit_provider_networks
+    item: netbox_circuit_provider_network
+    to: netbox_provider_networks
+  netbox_circuit_providers:
+    results: circuit_providers
+    item: netbox_circuit_provider
+    to: netbox_providers
+  netbox_circuit_termination:
+    filters:
+      location_slug: location
+      port_speed_kbps: port_speed
+      provider_slug: provider
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      upstream_speed_kbps: upstream_speed
+  netbox_circuit_terminations:
+    results: circuit_terminations
+    item: netbox_circuit_termination
+  netbox_circuit_type:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_circuit_types:
+    results: circuit_types
+    item: netbox_circuit_type
+  netbox_circuits:
+    results: circuits
+    item: netbox_circuit
+  netbox_cluster:
+    filters:
+      cluster_group_id: group_id
+      cluster_type_id: type_id
+      contact_group_slug: contact_group
+      group_slug: group
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+      type_slug: type
+  netbox_cluster_group:
+    filters:
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_cluster_groups:
+    results: cluster_groups
+    item: netbox_cluster_group
+  netbox_cluster_type:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_cluster_types:
+    results: cluster_types
+    item: netbox_cluster_type
+  netbox_clusters:
+    results: clusters
+    item: netbox_cluster
+  netbox_config_context:
+    filters:
+      cluster_group_slug: cluster_group
+      cluster_type_slug: cluster_type
+      device_role_slug: device_role
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      platform_slug: platform
+      profile_name: profile
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_config_context_profile:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_config_context_profiles:
+    results: config_context_profiles
+    item: netbox_config_context_profile
+  netbox_config_contexts:
+    results: config_contexts
+    item: netbox_config_context
+  netbox_config_template:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_config_templates:
+    results: config_templates
+    item: netbox_config_template
+  netbox_console_port_templates:
+    results: console_port_templates
+    item: netbox_console_port_template
+  netbox_console_server_port_templates:
+    results: console_server_port_templates
+    item: netbox_console_server_port_template
+  netbox_contact:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_contact_assignment:
+    filters:
+      role_slug: role
+      tag_slug: tag
+  netbox_contact_assignments:
+    results: contact_assignments
+    item: netbox_contact_assignment
+  netbox_contact_group:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      parent_slug: parent
+      tag_slug: tag
+  netbox_contact_groups:
+    results: contact_groups
+    item: netbox_contact_group
+  netbox_contact_role:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_contact_roles:
+    results: contact_roles
+    item: netbox_contact_role
+  netbox_contacts:
+    results: contacts
+    item: netbox_contact
+  netbox_custom_field:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+  netbox_custom_field_choice_set:
+    filters:
+      choice_color: choice_colors
+      owner_group_name: owner_group
+      owner_name: owner
+  netbox_custom_field_choice_sets:
+    results: custom_field_choice_sets
+    item: netbox_custom_field_choice_set
+  netbox_custom_fields:
+    results: custom_fields
+    item: netbox_custom_field
+  netbox_custom_link:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+  netbox_custom_links:
+    results: custom_links
+    item: netbox_custom_link
+  netbox_data_source:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+  netbox_data_sources:
+    results: data_sources
+    item: netbox_data_source
+  netbox_device:
+    filters:
+      cluster_group_slug: cluster_group
+      contact_group_slug: contact_group
+      device_type_slug: device_type
+      has_local_context_data: local_context_data
+      location_slug: location
+      manufacturer_slug: manufacturer
+      model_slug: model
+      owner_group_name: owner_group
+      owner_name: owner
+      region_slug: region
+      role_slug: role
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_device_bay:
+    filters:
+      device_name: device
+      device_role_slug: device_role
+      device_type_model: device_type
+      installed_device_name: installed_device
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      rack_name: rack
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_slug: tenant
+  netbox_device_bay_templates:
+    results: device_bay_templates
+    item: netbox_device_bay_template
+  netbox_device_bays:
+    results: device_bays
+    item: netbox_device_bay
+  netbox_device_console_port:
+    to: netbox_console_port
+    filters:
+      device_name: device
+      device_role_slug: device_role
+      device_type_model: device_type
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      rack_name: rack
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_slug: tenant
+  netbox_device_console_ports:
+    results: device_console_ports
+    item: netbox_device_console_port
+    to: netbox_console_ports
+  netbox_device_console_server_port:
+    to: netbox_console_server_port
+    filters:
+      device_name: device
+      device_role_slug: device_role
+      device_type_model: device_type
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      rack_name: rack
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_slug: tenant
+  netbox_device_console_server_ports:
+    results: device_console_server_ports
+    item: netbox_device_console_server_port
+    to: netbox_console_server_ports
+  netbox_device_front_port:
+    to: netbox_front_port
+    filters:
+      device_name: device
+      device_role_slug: device_role
+      device_type_model: device_type
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      rack_name: rack
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_slug: tenant
+  netbox_device_front_ports:
+    results: device_front_ports
+    item: netbox_device_front_port
+    to: netbox_front_ports
+  netbox_device_interface:
+    filters:
+      device_name: device
+      device_role_slug: device_role
+      device_type_model: device_type
+      lag_device_interface_id: lag_id
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      rack_name: rack
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_slug: tenant
+  netbox_device_interfaces:
+    results: device_interfaces
+    item: netbox_device_interface
+  netbox_device_module_bay:
+    to: netbox_module_bay
+    filters:
+      device_name: device
+      device_role_slug: device_role
+      device_type_model: device_type
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      rack_name: rack
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_slug: tenant
+  netbox_device_module_bays:
+    results: device_module_bays
+    item: netbox_device_module_bay
+    to: netbox_module_bays
+  netbox_device_power_outlet:
+    to: netbox_power_outlet
+    filters:
+      device_name: device
+      device_role_slug: device_role
+      device_type_model: device_type
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      rack_name: rack
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_slug: tenant
+  netbox_device_power_outlets:
+    results: device_power_outlets
+    item: netbox_device_power_outlet
+    to: netbox_power_outlets
+  netbox_device_power_port:
+    to: netbox_power_port
+    filters:
+      device_name: device
+      device_role_slug: device_role
+      device_type_model: device_type
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      rack_name: rack
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_slug: tenant
+  netbox_device_power_ports:
+    results: device_power_ports
+    item: netbox_device_power_port
+    to: netbox_power_ports
+  netbox_device_rear_port:
+    to: netbox_rear_port
+    filters:
+      device_name: device
+      device_role_slug: device_role
+      device_type_model: device_type
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      rack_name: rack
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_slug: tenant
+  netbox_device_rear_ports:
+    results: device_rear_ports
+    item: netbox_device_rear_port
+    to: netbox_rear_ports
+  netbox_device_render_config:
+    unsupported: this provider does not render config templates; NetBox's render-config endpoint does
+  netbox_device_role:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      parent_slug: parent
+      tag_slug: tag
+  netbox_device_roles:
+    results: device_roles
+    item: netbox_device_role
+  netbox_device_type:
+    filters:
+      manufacturer_slug: manufacturer
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_device_types:
+    results: device_types
+    item: netbox_device_type
+  netbox_devices:
+    results: devices
+    item: netbox_device
+  netbox_event_rule:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_event_rules:
+    results: event_rules
+    item: netbox_event_rule
+  netbox_export_template:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+  netbox_export_templates:
+    results: export_templates
+    item: netbox_export_template
+  netbox_fhrp_group:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_fhrp_group_assignment:
+    filters:
+      device_name: device
+      virtual_machine_name: virtual_machine
+  netbox_fhrp_group_assignments:
+    results: fhrp_group_assignments
+    item: netbox_fhrp_group_assignment
+  netbox_fhrp_groups:
+    results: fhrp_groups
+    item: netbox_fhrp_group
+  netbox_front_port_templates:
+    results: front_port_templates
+    item: netbox_front_port_template
+  netbox_group:
+    filters:
+      owner_name: owner
+  netbox_groups:
+    results: groups
+    item: netbox_group
+  netbox_ike_policies:
+    results: ike_policies
+    item: netbox_ike_policy
+  netbox_ike_policy:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_ike_proposal:
+    filters:
+      ike_policy_name: ike_policy
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_ike_proposals:
+    results: ike_proposals
+    item: netbox_ike_proposal
+  netbox_interface_templates:
+    results: interface_templates
+    item: netbox_interface_template
+  netbox_inventory_item:
+    filters:
+      device_name: device
+      device_role_slug: device_role
+      device_type_model: device_type
+      location_slug: location
+      manufacturer_slug: manufacturer
+      owner_group_name: owner_group
+      owner_name: owner
+      rack_name: rack
+      region_slug: region
+      role_slug: role
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_slug: tenant
+  netbox_inventory_item_role:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_inventory_item_roles:
+    results: inventory_item_roles
+    item: netbox_inventory_item_role
+  netbox_inventory_item_template:
+    filters:
+      manufacturer_slug: manufacturer
+      role_slug: role
+  netbox_inventory_item_templates:
+    results: inventory_item_templates
+    item: netbox_inventory_item_template
+  netbox_inventory_items:
+    results: inventory_items
+    item: netbox_inventory_item
+  netbox_ip_address:
+    filters:
+      contact_group_slug: contact_group
+      interface_name: interface
+      ip_address: address
+      owner_group_name: owner_group
+      owner_name: owner
+      parent_prefix: parent
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+      virtual_machine_interface_id: vminterface_id
+      virtual_machine_name: virtual_machine
+      vminterface_name: vminterface
+      vrf_rd: vrf
+  netbox_ip_addresses:
+    results: ip_addresses
+    item: netbox_ip_address
+  netbox_ip_range:
+    filters:
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      range_contains: contains
+      role_slug: role
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+      vrf_rd: vrf
+  netbox_ip_ranges:
+    results: ip_ranges
+    item: netbox_ip_range
+  netbox_ipam_role:
+    to: netbox_role
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_ipam_roles:
+    results: ipam_roles
+    item: netbox_ipam_role
+    to: netbox_roles
+  netbox_ipsec_policies:
+    results: ipsec_policies
+    item: netbox_ipsec_policy
+  netbox_ipsec_policy:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_ipsec_profile:
+    filters:
+      ike_policy_name: ike_policy
+      ipsec_policy_name: ipsec_policy
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_ipsec_profiles:
+    results: ipsec_profiles
+    item: netbox_ipsec_profile
+  netbox_ipsec_proposal:
+    filters:
+      ipsec_policy_name: ipsec_policy
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_ipsec_proposals:
+    results: ipsec_proposals
+    item: netbox_ipsec_proposal
+  netbox_l2vpn:
+    filters:
+      contact_group_slug: contact_group
+      export_target_name: export_target
+      import_target_name: import_target
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_l2vpn_termination:
+    filters:
+      device_interface_id: interface_id
+      device_name: device
+      interface_name: interface
+      l2vpn_slug: l2vpn
+      region_slug: region
+      site_slug: site
+      tag_slug: tag
+      virtual_machine_interface_id: vminterface_id
+      virtual_machine_name: virtual_machine
+      vlan_name: vlan
+      vminterface_name: vminterface
+  netbox_l2vpn_terminations:
+    results: l2vpn_terminations
+    item: netbox_l2vpn_termination
+  netbox_l2vpns:
+    results: l2vpns
+    item: netbox_l2vpn
+  netbox_location:
+    filters:
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      parent_slug: parent
+      region_slug: region
+      site_group_slug: site_group
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_locations:
+    results: locations
+    item: netbox_location
+  netbox_mac_address:
+    filters:
+      device_name: device
+      interface_name: interface
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+      virtual_machine_name: virtual_machine
+      vminterface_name: vminterface
+  netbox_mac_addresses:
+    results: mac_addresses
+    item: netbox_mac_address
+  netbox_manufacturer:
+    filters:
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_manufacturers:
+    results: manufacturers
+    item: netbox_manufacturer
+  netbox_module:
+    filters:
+      device_name: device
+      location_slug: location
+      manufacturer_slug: manufacturer
+      module_type_model: module_type
+      owner_group_name: owner_group
+      owner_name: owner
+      profile_name: profile
+      rack_name: rack
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+  netbox_module_bay_templates:
+    results: module_bay_templates
+    item: netbox_module_bay_template
+  netbox_module_type:
+    filters:
+      manufacturer_slug: manufacturer
+      owner_group_name: owner_group
+      owner_name: owner
+      profile_name: profile
+      tag_slug: tag
+  netbox_module_type_profile:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_module_type_profiles:
+    results: module_type_profiles
+    item: netbox_module_type_profile
+  netbox_module_types:
+    results: module_types
+    item: netbox_module_type
+  netbox_modules:
+    results: modules
+    item: netbox_module
+  netbox_owner:
+    filters:
+      group_name: group
+      owner_group_id: group_id
+      user_group_name: user_group
+  netbox_owner_groups:
+    results: owner_groups
+    item: netbox_owner_group
+  netbox_owners:
+    results: owners
+    item: netbox_owner
+  netbox_permission:
+    filters:
+      group_name: group
+      object_type_name: object_types
+      user_name: user
+  netbox_permissions:
+    results: permissions
+    item: netbox_permission
+  netbox_platform:
+    filters:
+      manufacturer_slug: manufacturer
+      owner_group_name: owner_group
+      owner_name: owner
+      parent_slug: parent
+      tag_slug: tag
+  netbox_platforms:
+    results: platforms
+    item: netbox_platform
+  netbox_power_feed:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_power_feeds:
+    results: power_feeds
+    item: netbox_power_feed
+  netbox_power_outlet_template:
+    filters:
+      power_port_template_id: power_port_id
+  netbox_power_outlet_templates:
+    results: power_outlet_templates
+    item: netbox_power_outlet_template
+  netbox_power_panel:
+    filters:
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+  netbox_power_panels:
+    results: power_panels
+    item: netbox_power_panel
+  netbox_power_port_templates:
+    results: power_port_templates
+    item: netbox_power_port_template
+  netbox_prefix:
+    filters:
+      contact_group_slug: contact_group
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      prefix_contains: contains
+      region_slug: region
+      role_slug: role
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+      vlan_group_slug: vlan_group
+  netbox_prefixes:
+    results: prefixes
+    item: netbox_prefix
+  netbox_rack:
+    filters:
+      contact_group_id: contact_group
+      contact_id: contact
+      contact_role_id: contact_role
+      group_slug: group
+      location_slug: location
+      manufacturer_slug: manufacturer
+      owner_group_name: owner_group
+      owner_name: owner
+      rack_type_slug: rack_type
+      region_slug: region
+      role_slug: role
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_rack_group:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_rack_groups:
+    results: rack_groups
+    item: netbox_rack_group
+  netbox_rack_reservation:
+    filters:
+      group_slug: group
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+      user_name: user
+  netbox_rack_reservations:
+    results: rack_reservations
+    item: netbox_rack_reservation
+  netbox_rack_role:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_rack_roles:
+    results: rack_roles
+    item: netbox_rack_role
+  netbox_rack_type:
+    filters:
+      manufacturer_slug: manufacturer
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_rack_types:
+    results: rack_types
+    item: netbox_rack_type
+  netbox_racks:
+    results: racks
+    item: netbox_rack
+  netbox_rear_port_templates:
+    results: rear_port_templates
+    item: netbox_rear_port_template
+  netbox_region:
+    filters:
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      parent_slug: parent
+      tag_slug: tag
+  netbox_regions:
+    results: regions
+    item: netbox_region
+  netbox_rir:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_rirs:
+    results: rirs
+    item: netbox_rir
+  netbox_route_target:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_route_targets:
+    results: route_targets
+    item: netbox_route_target
+  netbox_service:
+    filters:
+      contact_group_slug: contact_group
+      device_name: device
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+      virtual_machine_name: virtual_machine
+  netbox_service_template:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_service_templates:
+    results: service_templates
+    item: netbox_service_template
+  netbox_services:
+    results: services
+    item: netbox_service
+  netbox_site:
+    filters:
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      region_slug: region
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_site_group:
+    filters:
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      parent_slug: parent
+      tag_slug: tag
+  netbox_site_groups:
+    results: site_groups
+    item: netbox_site_group
+  netbox_sites:
+    results: sites
+    item: netbox_site
+  netbox_supported_versions:
+    unsupported: this provider refuses a NetBox version it does not support when it connects, and its documentation lists
+      the versions
+  netbox_tag:
+    filters:
+      object_type_name: object_types
+      owner_group_name: owner_group
+      owner_name: owner
+  netbox_tags:
+    results: tags
+    item: netbox_tag
+  netbox_tenant:
+    filters:
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_tenant_group:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      parent_slug: parent
+      tag_slug: tag
+  netbox_tenant_groups:
+    results: tenant_groups
+    item: netbox_tenant_group
+  netbox_tenants:
+    results: tenants
+    item: netbox_tenant
+  netbox_token:
+    filters:
+      user_name: user
+  netbox_tokens:
+    results: tokens
+    item: netbox_token
+  netbox_user:
+    filters:
+      group_name: group
+      owner_name: owner
+  netbox_users:
+    results: users
+    item: netbox_user
+  netbox_virtual_chassis:
+    filters:
+      master_name: master
+      owner_group_name: owner_group
+      owner_name: owner
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_slug: tenant
+  netbox_virtual_chassis_list:
+    results: virtual_chassis_list
+    item: netbox_virtual_chassis
+  netbox_virtual_circuit:
+    filters:
+      circuit_provider_account_id: provider_account_id
+      circuit_provider_network_id: provider_network_id
+      owner_group_name: owner_group
+      owner_name: owner
+      provider_slug: provider
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+      type_slug: type
+  netbox_virtual_circuit_termination:
+    filters:
+      device_interface_id: interface_id
+      provider_slug: provider
+      tag_slug: tag
+  netbox_virtual_circuit_terminations:
+    results: virtual_circuit_terminations
+    item: netbox_virtual_circuit_termination
+  netbox_virtual_circuit_type:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_virtual_circuit_types:
+    results: virtual_circuit_types
+    item: netbox_virtual_circuit_type
+  netbox_virtual_circuits:
+    results: virtual_circuits
+    item: netbox_virtual_circuit
+  netbox_virtual_device_context:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_virtual_device_contexts:
+    results: virtual_device_contexts
+    item: netbox_virtual_device_context
+  netbox_virtual_disk:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_virtual_disks:
+    results: virtual_disks
+    item: netbox_virtual_disk
+  netbox_virtual_machine:
+    filters:
+      cluster_group_slug: cluster_group
+      cluster_type_slug: cluster_type
+      contact_group_slug: contact_group
+      device_name: device
+      has_local_context_data: local_context_data
+      owner_group_name: owner_group
+      owner_name: owner
+      platform_slug: platform
+      region_slug: region
+      role_slug: role
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+      virtual_machine_type_slug: virtual_machine_type
+  netbox_virtual_machine_interface:
+    filters:
+      cluster_name: cluster
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+      virtual_machine_name: virtual_machine
+      vrf_rd: vrf
+  netbox_virtual_machine_interfaces:
+    results: virtual_machine_interfaces
+    item: netbox_virtual_machine_interface
+  netbox_virtual_machine_type:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_virtual_machine_types:
+    results: virtual_machine_types
+    item: netbox_virtual_machine_type
+  netbox_virtual_machines:
+    results: virtual_machines
+    item: netbox_virtual_machine
+  netbox_vlan:
+    filters:
+      group_slug: group
+      owner_group_name: owner_group
+      owner_name: owner
+      region_slug: region
+      role_slug: role
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_vlan_group:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_vlan_groups:
+    results: vlan_groups
+    item: netbox_vlan_group
+  netbox_vlan_translation_policies:
+    results: vlan_translation_policies
+    item: netbox_vlan_translation_policy
+  netbox_vlan_translation_policy:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+  netbox_vlan_translation_rule:
+    filters:
+      policy_name: policy
+      vlan_translation_policy_id: policy_id
+  netbox_vlan_translation_rules:
+    results: vlan_translation_rules
+    item: netbox_vlan_translation_rule
+  netbox_vlans:
+    results: vlans
+    item: netbox_vlan
+  netbox_vpn_tunnel:
+    to: netbox_tunnel
+    filters:
+      contact_group_slug: contact_group
+      group_slug: group
+      ipsec_profile_name: ipsec_profile
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+      vpn_tunnel_group_id: group_id
+  netbox_vpn_tunnel_group:
+    to: netbox_tunnel_group
+    filters:
+      contact_group_slug: contact_group
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_vpn_tunnel_groups:
+    results: vpn_tunnel_groups
+    item: netbox_vpn_tunnel_group
+    to: netbox_tunnel_groups
+  netbox_vpn_tunnel_termination:
+    to: netbox_tunnel_termination
+    filters:
+      device_interface_id: interface_id
+      interface_name: interface
+      tag_slug: tag
+      tunnel_name: tunnel
+      virtual_machine_interface_id: vminterface_id
+      vminterface_name: vminterface
+      vpn_tunnel_id: tunnel_id
+  netbox_vpn_tunnel_terminations:
+    results: vpn_tunnel_terminations
+    item: netbox_vpn_tunnel_termination
+    to: netbox_tunnel_terminations
+  netbox_vpn_tunnels:
+    results: vpn_tunnels
+    item: netbox_vpn_tunnel
+    to: netbox_tunnels
+  netbox_vrf:
+    filters:
+      export_target_name: export_target
+      import_target_name: import_target
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_vrfs:
+    results: vrfs
+    item: netbox_vrf
+  netbox_webhook:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_webhooks:
+    results: webhooks
+    item: netbox_webhook
+  netbox_wireless_lan:
+    filters:
+      location_slug: location
+      owner_group_name: owner_group
+      owner_name: owner
+      region_slug: region
+      site_group_slug: site_group
+      site_slug: site
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_wireless_lan_group:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+  netbox_wireless_lan_groups:
+    results: wireless_lan_groups
+    item: netbox_wireless_lan_group
+  netbox_wireless_lans:
+    results: wireless_lans
+    item: netbox_wireless_lan
+  netbox_wireless_link:
+    filters:
+      owner_group_name: owner_group
+      owner_name: owner
+      tag_slug: tag
+      tenant_group_slug: tenant_group
+      tenant_slug: tenant
+  netbox_wireless_links:
+    results: wireless_links
+    item: netbox_wireless_link

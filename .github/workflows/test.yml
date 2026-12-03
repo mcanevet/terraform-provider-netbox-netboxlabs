@@ -1,0 +1,85 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    # seed holds the work until launch, when develop takes it as a fast-forward.
+    branches: [main, develop, seed]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: true
+      - run: go build -v ./...
+      - run: go vet ./...
+      # Acceptance tests skip themselves without TF_ACC.
+      - run: go test -v ./...
+      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        with:
+          version: latest
+
+  # Docs are regenerated locally. tooling/docs.py reads build/ir.json, which a
+  # checkout does not have, so this workflow cannot check that docs/ is current.
+
+  release-config:
+    name: Release configuration is valid
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: goreleaser/goreleaser-action@f06c13b6b1a9625abc9e6e439d9c05a8f2190e94 # v7.2.3
+        with:
+          version: '~> v2'
+          args: check
+
+  acceptance:
+    name: "Acceptance: Terraform ${{ matrix.terraform }}, NetBox ${{ matrix.netbox }}"
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # 1.12 is the oldest Terraform with resource identity. The newest
+        # release of each NetBox series; the nightly run covers the rest.
+        include:
+          - { terraform: "1.12.*", netbox: "4.7.6" }
+          - { terraform: "1.15.*", netbox: "4.7.6" }
+          - { terraform: "1.15.*", netbox: "4.6.10" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: true
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ matrix.terraform }}
+          terraform_wrapper: false
+      - run: testing/netbox.sh up ${{ matrix.netbox }}
+      - name: Acceptance tests
+        run: |
+          set -a; . testing/.env; set +a
+          TF_ACC=1 go test ./internal/provider/ -run TestAcc -count=1 -timeout 40m -json > acc.json
+      - name: Migration from the community provider
+        run: |
+          set -a; . testing/.env; set +a
+          TF_ACC=1 go test ./internal/migrate/ -run TestAcc -count=1 -timeout 20m -v
+      - if: always()
+        name: Coverage report
+        run: |
+          if [ -f build/ir.json ]; then
+            python3 tooling/coverage.py acc.json && cat COVERAGE.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "build/ir.json is not in this checkout; the coverage report is produced locally."
+          fi

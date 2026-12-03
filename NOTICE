@@ -1,0 +1,5 @@
+Terraform Provider for NetBox
+Copyright 2026 NetBox Labs
+
+This product is developed and owned by NetBox Labs (https://netboxlabs.com/).
+Its resources and data sources are generated from NetBox's data model.
